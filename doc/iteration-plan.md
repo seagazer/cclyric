@@ -20,15 +20,15 @@
    - `compatibleSdkVersion`：保持 `"5.0.2(14)"`（覆盖存量设备且不缩小接入面；26 新 API 用 `deviceInfo.apiAvailable('26.0.0')` 守卫）；
    - `modelVersion`：`"26.0.0"`（`oh-package.json5` 与 `hvigor/hvigor-config.json5` 两处保持一致）；
    - 新增 `runtimeOS: OpenHarmony` product，双运行时验证基线为 OpenHarmony 6.1 LTS（API 23）与 7.0（API 26）。
-5. **迭代主线**（5 个迭代，版本映射 1.1.5 → 1.2.0 → 1.2.1 → 1.3.0，总工作量设计估算约 10–13.5 人日，未含真机排队与发布审批）：
+5. **迭代主线**（5 个迭代，版本号按连续递增设计：1.1.5 → 1.1.6 → 1.1.7 → 1.1.8 → 1.1.9，每个迭代对应一个独立版本；总工作量设计估算约 10–13.5 人日，未含真机排队与发布审批）：
 
 | 迭代 | 主题 | 版本 | 核心产出 | 估算 | 依赖 |
 | --- | --- | --- | --- | --- | --- |
 | I0 | 平台基线与工程护栏 | 1.1.5 | API 26 配置基线、OpenHarmony product、行为变更回归、可运行的校验入口 | 1.5–2 人日 | 无 |
-| I1 | 测量与布局正确性地基 | 1.2.0（上） | 统一测量契约（advance width / 行高）、行高实测、居中/换行修复、纯逻辑单测 | 2–2.5 人日 | I0 |
-| I2 | 性能收口 | 1.2.0（下） | 完成 P0-3/P0-4/P0-5/P1-1~P1-4 剩余项 + 新发现性能项，带前后度量 | 3–4 人日 | I1（测量契约） |
-| I3 | 生命周期、健壮性与多形态 | 1.2.1 | 控制器解绑、节点 dispose、鼠标滚轮/2in1、空态响应式、边界加固 | 2–3 人日 | I2 |
-| I4 | API 26 / OpenHarmony 7 能力收口与发布 | 1.3.0 | 守卫式接入可验证的 API 26 能力、文档/测试矩阵收口、ohpm 发布 | 1.5–2 人日 | I3 |
+| I1 | 测量与布局正确性地基 | 1.1.6 | 统一测量契约（advance width / 行高）、行高实测、居中/换行修复、纯逻辑单测 | 2–2.5 人日 | I0 |
+| I2 | 性能收口 | 1.1.7 | 完成 P0-3/P0-4/P0-5/P1-1~P1-4 剩余项 + 新发现性能项，带前后度量 | 3–4 人日 | I1（测量契约） |
+| I3 | 生命周期、健壮性与多形态 | 1.1.8 | 控制器解绑、节点 dispose、鼠标滚轮/2in1、空态响应式、边界加固 | 2–3 人日 | I2 |
+| I4 | API 26 / OpenHarmony 7 能力收口与发布 | 1.1.9 | 守卫式接入可验证的 API 26 能力、文档/测试矩阵收口、ohpm 发布 | 1.5–2 人日 | I3 |
 
 ---
 
@@ -210,7 +210,7 @@ updatePosition(position)  [外部进度 + 内部 16~250ms 自适应 ticker]
 
 ---
 
-### Iteration 1 — 测量与布局正确性地基（版本 1.2.0 第一批）
+### Iteration 1 — 测量与布局正确性地基（版本 1.1.6）
 
 **目标**：先把“文本怎么量、行高怎么定、宽度按什么算”统一成单一契约，解决 C1/C2，并为 I2 的性能改造提供可信基线。**先写验收口径再改代码。**
 
@@ -227,7 +227,7 @@ updatePosition(position)  [外部进度 + 内部 16~250ms 自适应 ticker]
 
 ---
 
-### Iteration 2 — 性能收口（版本 1.2.0 第二批）
+### Iteration 2 — 性能收口（版本 1.1.7）
 
 **目标**：完成 `performance-analysis.md` 剩余项 + 本次新发现性能项，用前后同口径度量证明收益。
 
@@ -247,7 +247,7 @@ updatePosition(position)  [外部进度 + 内部 16~250ms 自适应 ticker]
 
 ---
 
-### Iteration 3 — 生命周期、健壮性与多形态（版本 1.2.1）
+### Iteration 3 — 生命周期、健壮性与多形态（版本 1.1.8）
 
 **目标**：解决剩余正确性/资源/多形态问题，让组件在长时播放、频繁切歌、2in1/平板外设、无障碍等真实场景下稳定。
 
@@ -263,7 +263,7 @@ updatePosition(position)  [外部进度 + 内部 16~250ms 自适应 ticker]
 
 ---
 
-### Iteration 4 — API 26 / OpenHarmony 7 能力收口与发布（版本 1.3.0）
+### Iteration 4 — API 26 / OpenHarmony 7 能力收口与发布（版本 1.1.9）
 
 **目标**：只落地“有守卫、有基准、有收益”的 API 26 能力，完成文档/测试矩阵与发布。
 
@@ -271,7 +271,7 @@ updatePosition(position)  [外部进度 + 内部 16~250ms 自适应 ticker]
 | --- | --- | --- | --- |
 | I4-1 版本守卫统一 | 示例与库内所有高版本 API 判断迁移到 `deviceInfo.apiAvailable('26.0.0')`（低版本 API 字面量格式按官方兼容性保护文档校验）；在 API 14/23/24/26 回归守卫分支 | `CcLyricViewSample.ets:61`、`CustomSeekUISample.ets:43`、`lib` 内新增守卫 | 各版本设备上新 API 分支不误入、不崩溃（L4） |
 | I4-2 API 26 可选能力 | 依据 I2 基准决定是否启用 `Paragraph.setParagraphCachesEnabled`（守卫 + 回退）；其余 26 能力（全局复用池、`@ComponentActive`、系统材质、RenderNode blur）明确标记“不采用/挂起”并写入 ADR | `LyricLayoutService.ets`、`doc/decisions.md`（或本文 ADR 节） | 决策有基准/兼容性依据；未采项有理由 |
-| I4-3 文档收口 | 同步根 `README.md` 与 `lib/README.md`（建议一个源生成另一个或在 CI 校验一致）；补兼容矩阵（HarmonyOS API 14–26 / OpenHarmony API 23、26）、动态样式支持说明、`setTextSize` 单位、滚动回调语义、OpenHarmony 使用限制；更新 `lib/changelog.md` 1.1.5/1.2.0/1.2.1/1.3.0；归档 `performance-analysis.md` | `README.md`、`lib/README.md`、`lib/changelog.md`、`doc/` | 文档与实现逐字段一致；无重复漂移 |
+| I4-3 文档收口 | 同步根 `README.md` 与 `lib/README.md`（建议一个源生成另一个或在 CI 校验一致）；补兼容矩阵（HarmonyOS API 14–26 / OpenHarmony API 23、26）、动态样式支持说明、`setTextSize` 单位、滚动回调语义、OpenHarmony 使用限制；更新 `lib/changelog.md` 1.1.5–1.1.9；归档 `performance-analysis.md` | `README.md`、`lib/README.md`、`lib/changelog.md`、`doc/` | 文档与实现逐字段一致；无重复漂移 |
 | I4-4 发布前验证与发布 | 跑完整验证矩阵（§5.3）；收集 L3/L4 证据到 `doc/validation/`；版本号 bump 并打 tag；ohpm 发布（人工确认）；归档本轮 ADR/决策 | `lib/oh-package.json5`、`AppScope/app.json5`、`doc/` | 矩阵全部通过并留档；ohpm 新版本可安装；发布说明包含兼容性与已知限制 |
 
 **退出闸门**：发布获批后执行；证据分级不越级（未实测不得称达标）。
@@ -342,7 +342,7 @@ updatePosition(position)  [外部进度 + 内部 16~250ms 自适应 ticker]
 | D1 | `compatibleSdkVersion` | 保持 `"5.0.2(14)"` | 提到 20/23/26 | 保持覆盖最大；若提高则可无守卫使用新版 API，但缩小可接入 App 范围 |
 | D2 | OpenHarmony 支持范围 | lib 双运行时构建/验证；示例 App 中 ccplayer 页面仅 HarmonyOS 或在 OpenHarmony 下换 mock 播放器 | 整个示例 App 都做双运行时 | 影响 I0 工作量与演示完整度 |
 | D3 | API 26 能力采用 | 仅 `apiAvailable` + 基准验证过的 Paragraph 缓存；其余不采用/挂起 | 全面接入 26 新组件/装饰器 | 全面接入需提高 min API 且触碰稳定架构 |
-| D4 | 发布节奏 | 1.1.5（I0）→ 1.2.0（I1+I2）→ 1.2.1（I3）→ 1.3.0（I4） | 合并为 1.2.0 / 1.3.0 两个版本 | 影响验证与发布次数 |
+| D4 | 发布节奏 | 每迭代一个连续版本：1.1.5（I0）→ 1.1.6（I1）→ 1.1.7（I2）→ 1.1.8（I3）→ 1.1.9（I4） | 合并交付（如 I1+I2 合并为一个版本），但迭代间版本号仍保持连续递增 | 影响验证与发布次数 |
 | D5 | CI 方式 | 本地 `scripts/verify.sh` 必选；GitHub Actions 可选（受 SDK/ohpm 许可与 runner 限制，必要时自托管） | 仅本地手工 | 影响回归证据可复现性 |
 
 ### 6.2 风险登记
