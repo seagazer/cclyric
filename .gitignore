@@ -10,7 +10,10 @@
 /.clangd
 /.clang-format
 /.clang-tidy
-/oh-package-lock.json5
 **/.test
 /.appanalyzer
 **/BuildProfile.ets
+.DS_Store
+*.p12
+*.p7b
+*.cer

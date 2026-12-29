@@ -1,3 +1,9 @@
+# 1.1.5
+- 工程基线升级至 HarmonyOS 7 / API 26（targetSdkVersion 26.0.0，compatibleSdkVersion 保持 5.0.2(14)）
+- 新增 OpenHarmony product（OpenHarmony 6.1 LTS / API 23）lib 构建路径
+- 补齐本地单元测试入口、CodeLinter 配置与 scripts/verify.sh 一键校验脚本
+- 归档性能分析文档到 doc/analysis/performance-2026-08.md
+
 # 1.1.4
 - 整体重构，细节完善
 - 优化逐字动效，提升动效平滑度

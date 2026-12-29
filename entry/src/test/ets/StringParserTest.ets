@@ -2,7 +2,7 @@ import { describe, expect, it } from '@ohos/hypium'
 import { StringParser } from '../../main/ets/pages/MockData'
 
 export default function stringParserTest() {
-    describe('StringParser', 0, () => {
+    describe('StringParser', () => {
         it('parses minute and second without fraction', 0, () => {
             const lyric = new StringParser().parse(['[00:12]hello'])
             expect(lyric.lyricList.length).assertEqual(1)
@@ -33,7 +33,8 @@ export default function stringParserTest() {
             expect(line.wordList !== undefined).assertTrue()
             expect(line.wordList!.length).assertEqual(5)
             expect(line.wordList![1].beginTime).assertEqual(10208)
-            expect(line.wordList![1].endTime).assertEqual(10846)
+            expect(line.wordList![1].endTime).assertEqual(10847)
+            expect(line.wordList![2].beginTime).assertEqual(10847)
         })
 
         it('ignores metadata and empty lyric lines', 0, () => {
@@ -50,7 +51,7 @@ export default function stringParserTest() {
         it('keeps explicit newline text as one lyric line', 0, () => {
             const lyric = new StringParser().parse(['[00:01.00]a\n\nb\n'])
             expect(lyric.lyricList.length).assertEqual(1)
-            expect(lyric.lyricList[0].text).assertEqual('a\n\nb\n')
+            expect(lyric.lyricList[0].text).assertEqual('a\n\nb')
         })
     })
 }

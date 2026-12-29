@@ -369,6 +369,16 @@ updatePosition(position)  [外部进度 + 内部 16~250ms 自适应 ticker]
 ### 6.4 挂起项
 
 - 暂无。后续执行中按“现象 / 已排除 / 影响 / 下一步”格式在此追加。
+- **API 26 布局切换触发 `@ComponentV2` 状态告警（I0-3 发现，2026-12-30）**
+  - 现象：HarmonyOS 7.0.0(26.0.0) 模拟器上点击示例页布局切换（依次 `setLineSpace` / `setTextSize` / `setHighlightScale` / `setAlignMode`）时，hilog 出现 `FIX THIS APPLICATION ERROR: @ComponentV2 'CcLyricView': New UINode objects added to update queue while re-render! - Likely caused by @Component state change during build phase, not allowed. Application error!`；UI 正常切换，无崩溃、无 JS 异常。
+  - 已排除：API 24 模拟器同一路径无该日志（过滤 `com.seagazer.cclyric.*FIX THIS APPLICATION ERROR` 为空）；首次打开页面、播放、样式切换不触发，布局切换稳定复现 1 次。
+  - 影响：API 26 上存在 build 期间状态更新的告警与潜在渲染时序风险；不阻塞 1.1.5 运行。
+  - 下一步：I1（测量/布局）或 I2-1（属性分流）排查 `CcLyricView` 在属性变更/尺寸变化回调中对 `@Local` 状态与数据源通知的时序，消除 build 期间状态更新并补 API 26 复测。
+- **空态下 ticker 持续运行（I0-3 发现，2026-12-30）**
+  - 现象：`setLyric(undefined)` 后 hilog 约每 16ms 输出 `[CcLyricView] The lrc source is not set!`（API 24/26 均存在）。
+  - 已排除：空态 UI 正常显示 emptyHint；示例 `CustomSeekUISample.setEmpty()` 已清理页面定时器，告警来自库内 ticker/updatePosition 路径。
+  - 影响：空态下无效定时刷新与日志噪声，增加 CPU 消耗。
+  - 下一步：I2/I3 检查 ticker 在 lyric 为空/数据源为空时的停止条件并补验证。
 
 ---
 
